@@ -28,6 +28,13 @@ verified under `.warrant/v3.json`.
 
 There is no second registry. Do not re-introduce unsigned JSON surfaces,
 ad-hoc receipt scripts or committed generated views (`dist/`, `*.settled.md`).
+Agent proposals, roadmap goals, obligations, closures, and substantive untaken
+or deferred alternatives live as Warrant 3 records (`goal@1`, `obligation@1` /
+`obligation@2`); show the owner rendered Markdown projections in replies rather
+than standalone proposal Markdown files. When a proposal or direction branches
+and only part is taken, record untaken options as `released` (or declined) with
+both **why not now** and a **reopen trigger** (`Take up again when ...`), and
+revisit them on regular `warrant.roadmap reconcile` sweeps.
 
 ## Rules
 
