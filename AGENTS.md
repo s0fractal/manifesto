@@ -61,6 +61,7 @@ After staging changes, run:
 ```sh
 python3 tools/absolute_path_check.py --selftest
 python3 tools/absolute_path_check.py
+python3 tools/kelvin.py --selftest
 lychee --offline README.md AGENTS.md CONTROLLED-FORGETTING-0.1.md artifacts/ONTOLOGY-FORMALIZATION-0.1.md
 ```
 
