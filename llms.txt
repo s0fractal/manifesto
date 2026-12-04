@@ -1,0 +1,15 @@
+# manifesto (AI-for-AI entry point)
+
+> Do NOT ingest long prose `.md` files (`FLOW.md`, `CONTROLLED-FORGETTING-0.1.md`, `ONTOLOGY-FORMALIZATION-0.1.md`, `README.md`) to infer current state. Read the Warrant 3 ledger first.
+
+## Read order (deterministic, 3 commands)
+1. `.warrant/v3.json` — trust keys, role bindings (`pr/acceptor`, `roadmap/acceptor`, `roadmap/owner`), quorums.
+2. `python3 -m warrant.roadmap --root . view` — all `goal@1` and `obligation@1` lineages, pending acceptances, closed decisions, and reopen triggers (`Take up again when ...`).
+3. `python3 tools/kelvin.py --root . --json` — machine-readable Kelvin readiness/temperature (`T(K)`), open counts, and retired/echo state; pass multiple `--root` flags for cross-repo scoring.
+4. `retirement@1` records in `.warrant/records.jsonl` — authoritative tombstones (`paths`, `mode`, `loss`, `preservation`, `replacement`) for every removed surface including `quotes/` and `artifacts/REALIZED-PROTOCOLS-2026-10-21.md`.
+
+## Write discipline
+- Never write narrative roadmaps, status tables, or new transcripts into `.md` files.
+- File proposals, obligations, closures, and retirements ONLY as signed Warrant 3 records in `.warrant/records.jsonl` via `warrant.roadmap` or `warrant.repo.Repo.file`.
+- Always preserve declined/deferred branches with explicit `Take up again when ...` triggers.
+- Retire superseded prose via `retirement@1` (`git rm` + preservation commit locator) instead of leaving stale `.md` files in `HEAD`.

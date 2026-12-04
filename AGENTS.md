@@ -8,6 +8,15 @@ demand by Warrant 3.
 This file is not an act of adoption and grants no authority to anyone. It
 records how to read what the repository already declares.
 
+## AI-First Ledger Reading Protocol
+
+For AI models orienting in this repository (skipping prose `.md` bloat unless auditing historical concepts):
+
+1. Start from [llms.txt](llms.txt) and `.warrant/v3.json` (keys, roles, quorums).
+2. Read live goals, obligations, closure evidence, and `retirement@1` tombstones directly from `.warrant/records.jsonl` (`python3 -m warrant.roadmap --root . view` or `reconcile`).
+3. Compute readiness metrics deterministically via `python3 tools/kelvin.py --root . --json` (never trust prose summaries in `README.md` over the store).
+4. Keep `.md` minimal: never duplicate ledger state into Markdown, and retire superseded `.md` files via `retirement@1` with Git commit locators.
+
 ## Canonical owner: `.warrant/` (Warrant 3)
 
 Active surface claims (`claim@1`), distilled research ideas and ontology debts
