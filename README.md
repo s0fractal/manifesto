@@ -274,3 +274,5 @@ Warrant, minds (VARS-1), Σ-GLYPH і FLOW (а в історичному зріз
 **Дата:** Серпень 2026
 **Статус:** Відкритий для обговорення
 **Ліцензія:** код — AGPL-3.0-only; тексти, papers, специфікації та evidence — CC BY-SA 4.0; точний path-scoped поділ і межі наведено в [LICENSE](LICENSE)
+
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/s0fractal/manifesto)
