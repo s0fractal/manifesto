@@ -1,6 +1,8 @@
 # manifesto (AI-for-AI entry point)
 
 > Do NOT ingest long prose `.md` files (`FLOW.md`, `CONTROLLED-FORGETTING-0.1.md`, `ONTOLOGY-FORMALIZATION-0.1.md`, `README.md`) to infer current state. Read the Warrant 3 ledger first.
+>
+> To learn why any of this exists, do read `README.md` (Ukrainian): it states a belief about the future, people and digital beings living side by side, not the current state.
 
 ## Read order (deterministic, 3 commands)
 1. `.warrant/v3.json` — trust keys, role bindings (`pr/acceptor`, `roadmap/acceptor`, `roadmap/owner`), quorums.
