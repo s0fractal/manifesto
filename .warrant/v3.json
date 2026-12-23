@@ -2,9 +2,6 @@
  "profile": {
   "quorum": {},
   "roles": {
-   "challenger": [
-    "s0fractal"
-   ],
    "claim/verifier": [
     "codex"
    ],

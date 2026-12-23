@@ -1,0 +1,88 @@
+name: merge-on-acceptance
+
+# Merges a pull request the review loop has accepted, with no owner act and no agent act: the merge is the bot's
+# (github-actions), so the history names who merged. The predicate is warrant's merge gate (warrant/gate.py of
+# warrant-graph, at the exact version and wheel hash .warrant/gate-requirements.txt names; its module docstring
+# states the predicate), read against this repository's .warrant/merge.json and .warrant/v3.json at main's tip.
+# Only trusted code runs here: this file is main's, the working tree is main at the exact commit GitHub reports for
+# it, the gate is the pinned wheel, run isolated (python -I), and every pull request head is fetched as Git objects
+# into refs/warrant-gate/pull/<n>, never checked out, installed or run.
+#
+# What it merges: a pull request with a head version (a pr-head@1 lineage in its .warrant/records.jsonl), accepted by
+# a pr/acceptor of .warrant/v3.json other than its author, the required checks green at the head, no finding standing and no owner
+# path changed; or, when every reviewer is silent, by the `solo` and window rules of .warrant/merge.json.
+# At most one merge per run, with a merge commit, bound to the head assessed.
+# A merge made with GITHUB_TOKEN starts no push workflow, so the gate dispatches the required ones on main;
+# repository-hygiene.yml takes no dispatch (it compares a pull request with its base), and the summary names that as failed.
+#
+# The owner is a witness (2026-12-24): their word is a hypothesis to test, not a veto. A challenge by a pr/acceptor on
+# the head version is what stops a merge.
+#
+# An emergency stop of the whole gate, by whoever holds the GitHub account: the repository variable
+# WARRANT_MERGE_GATE=hold, or `gh workflow disable merge-on-acceptance.yml`. No label holds one pull request.
+# Every refusal reason of every open pull request is written to the job summary.
+on:
+  workflow_run:
+    workflows: [Warrant store verification, Repository hygiene]
+    types: [completed]
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: merge-on-acceptance
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write          # the merge
+      pull-requests: write     # the merge
+      issues: write            # the one comment when a constitutional window opens (warrant/gate.py notify)
+      checks: read            # the required checks at a pull request's head
+      actions: write           # the runs behind those checks; dispatching main CI after a merge
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      # No checkout action: main is fetched by hand and checked out at the id GitHub reports for it, so the
+      # repository read is that commit's, whole, and nothing of a pull request is checked out.
+      - name: The base read is main's tip on GitHub, and only it
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)
+          [[ "$tip" =~ ^[0-9a-f]{40}$ ]]
+          git init -q .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
+          if [ "$(git rev-parse refs/remotes/origin/main)" != "$tip" ]; then
+            echo "main moved while it was fetched: nothing assessed; a later run reads it." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git checkout -q --detach "$tip"
+          [ -z "$(git status --porcelain --untracked-files=all)" ]
+          echo "base=$tip" >> "$GITHUB_OUTPUT"
+
+      - name: The gate (warrant-graph, exact version and hashes)
+        if: steps.base.outputs.base != ''
+        run: python -m pip install --quiet --only-binary ':all:' --require-hashes -r .warrant/gate-requirements.txt
+
+      - name: Assess the open pull requests; merge one that is eligible
+        if: steps.base.outputs.base != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.base.outputs.base }}
+          GATE_VAR: ${{ vars.WARRANT_MERGE_GATE }}
+        run: |
+          set -euo pipefail
+          python -I -m warrant.gate --root "$GITHUB_WORKSPACE" gate --base "$BASE" --merge \
+            --gate-var "$GATE_VAR" --summary "$GITHUB_STEP_SUMMARY"
