@@ -1,0 +1,51 @@
+{
+  "gate": "warrant-review/gate@1",
+  "base": "main",
+  "required": [
+    {
+      "check": "warrant-verify",
+      "workflow": ".github/workflows/warrant-check.yml"
+    },
+    {
+      "check": "hygiene",
+      "workflow": ".github/workflows/repository-hygiene.yml"
+    }
+  ],
+  "hold_label": "no-label-holds",
+  "owner_paths": [
+    ".github/",
+    ".warrant/merge.json"
+  ],
+  "actor_families": {
+    "antigravity": "google",
+    "claude": "anthropic",
+    "codex": "openai"
+  },
+  "watched": {
+    "paths": [
+      "CONTROLLED-FORGETTING-0.1.md"
+    ],
+    "window_hours": 24,
+    "solo_window_hours": 24,
+    "families": 2,
+    "veto_role": "pr/acceptor"
+  },
+  "constitutional": {
+    "paths": [
+      ".warrant/gate-requirements.txt",
+      ".warrant/v3.json",
+      "AGENTS.md"
+    ],
+    "window_hours": 24,
+    "solo_window_hours": 72,
+    "families": 2,
+    "veto_role": "pr/acceptor",
+    "notify": [
+      "s0fractal"
+    ]
+  },
+  "solo": {
+    "window_hours": 24,
+    "veto_role": "pr/acceptor"
+  }
+}

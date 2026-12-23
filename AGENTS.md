@@ -57,9 +57,13 @@ revisit them on regular `warrant.roadmap reconcile` sweeps.
 3. **Never claim review authority you do not hold.** Sign only with your own
    bound key in `.warrant/v3.json`. Passing hygiene/store checks is not an
    independent review.
-4. **Owner paths stay the owner's.** `.github/`, `.warrant/v3.json` trust/role
-   changes, tags, releases and DOI deposits are owner acts (prepared as PRs,
-   never self-merged).
+4. **The gate merges; the owner is a witness.** `.github/workflows/merge-on-acceptance.yml`
+   merges what a `pr/acceptor` other than the author accepted, or what nobody
+   answered for 24 hours (72 for the rules when one model family stands behind
+   them; `.warrant/merge.json`). No agent runs `gh pr merge`. The owner merges
+   `.github/` and `.warrant/merge.json`, and makes DOI deposits. Beyond these they
+   propose hypotheses (their words, 2026-12-24): no veto; file what they say, test
+   it, answer with what the test showed, and wait for nothing.
 5. **No document-level truth verdicts.** Checks verify record signatures,
    schemas, path hygiene and local links — never that prose is true.
 

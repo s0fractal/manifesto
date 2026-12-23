@@ -1,0 +1,12 @@
+# What merge-on-acceptance.yml installs: the gate (warrant/gate.py of warrant-graph, an exact version and the hash
+# of its wheel as published on PyPI) and its one dependency, signature verification, with the hashes of its wheels
+# for the runner (ubuntu-latest x86_64, CPython 3.11). The gate reads this repository as Git data only. This file is
+# a constitutional path (.warrant/merge.json): two model families change it, or one after the window; not the owner.
+warrant-graph==3.0.0a14 \
+    --hash=sha256:6e2106f41fd05dd2eebe965f8a0344a2e4f76b9fcadf607603701dbb4946a695
+cryptography==50.0.2 \
+    --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079
+cffi==2.1.1 \
+    --hash=sha256:34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
