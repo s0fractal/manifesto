@@ -2,8 +2,8 @@
 # of its wheel as published on PyPI) and its one dependency, signature verification, with the hashes of its wheels
 # for the runner (ubuntu-latest x86_64, CPython 3.11). The gate reads this repository as Git data only. This file is
 # a constitutional path (.warrant/merge.json): two model families change it, or one after the window; not the owner.
-warrant-graph==3.0.0a14 \
-    --hash=sha256:6e2106f41fd05dd2eebe965f8a0344a2e4f76b9fcadf607603701dbb4946a695
+warrant-graph==3.0.0a17 \
+    --hash=sha256:c9d13b4abb0b1a7d8b744d0d122321170284e58dd4c7f832b0f8d7f113e27418
 cryptography==50.0.2 \
     --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079
 cffi==2.1.1 \
