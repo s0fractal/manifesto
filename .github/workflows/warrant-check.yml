@@ -22,7 +22,8 @@ jobs:
       - name: Verify .warrant/ store signatures, schemas, and lineages
         run: |
           set -euo pipefail
-          python3 - <<'PY'
+          # -I: the checkout is a pull request's, and a warrant/ in it would be imported in place of the pinned engine.
+          python3 -I - <<'PY'
           from warrant import repo as RP
           rep = RP.Repo(".")
           r = rep.report()
