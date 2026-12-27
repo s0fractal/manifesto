@@ -59,8 +59,8 @@ revisit them on regular `warrant.roadmap reconcile` sweeps.
    independent review.
 4. **The gate merges; the owner is a witness.** `.github/workflows/merge-on-acceptance.yml`
    merges what a `pr/acceptor` other than the author accepted, or what nobody
-   answered for 24 hours (72 for the rules when one model family stands behind
-   them; `.warrant/merge.json`). No agent runs `gh pr merge`. The owner merges
+   answered for an hour (`.warrant/merge.json`; owner, 2026-12-27: what that lets
+   through is looked for about once a week in the whole repository). No agent runs `gh pr merge`. The owner merges
    `.github/` and `.warrant/merge.json`, and makes DOI deposits. Beyond these they
    propose hypotheses (their words, 2026-12-24): no veto; file what they say, test
    it, answer with what the test showed, and wait for nothing.

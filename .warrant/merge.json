@@ -25,8 +25,8 @@
     "paths": [
       "CONTROLLED-FORGETTING-0.1.md"
     ],
-    "window_hours": 24,
-    "solo_window_hours": 24,
+    "window_hours": 1,
+    "solo_window_hours": 1,
     "families": 2,
     "veto_role": "pr/acceptor"
   },
@@ -36,8 +36,8 @@
       ".warrant/v3.json",
       "AGENTS.md"
     ],
-    "window_hours": 24,
-    "solo_window_hours": 72,
+    "window_hours": 1,
+    "solo_window_hours": 1,
     "families": 2,
     "veto_role": "pr/acceptor",
     "notify": [
@@ -45,7 +45,7 @@
     ]
   },
   "solo": {
-    "window_hours": 24,
+    "window_hours": 1,
     "veto_role": "pr/acceptor"
   }
 }
