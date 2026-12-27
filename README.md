@@ -157,8 +157,8 @@
 ### [ONTOLOGY-FORMALIZATION-0.1](artifacts/ONTOLOGY-FORMALIZATION-0.1.md)
 Зведена багатосортова формалізація корпусу з явним реєстром відкритих боргів (`D5, D15–D26`) та самовідносним Loss Report.
 
-### VORTEX-0.1 — `[RETIRED 2026-12-05]`
-Геометрична модель агентності як вихрового кільця (vortex ring): спекулятивний файл `artifacts/VORTEX-0.1.md` виведено з `HEAD` через `retirement@1` у `.warrant/records.jsonl` (історія збережена в Git; стислий опис лишається в `artifacts/ONTOLOGY-FORMALIZATION-0.1.md` §5.2).
+### [VORTEX-0.1](artifacts/VORTEX-0.1.md) — `[SPECULATIVE; повернуто 2026-12-27]`
+Геометрична модель агентності як вихрового кільця (vortex ring). Вилучена 2026-12-05 (`retirement@1`), повернута байт у байт на слово власника 2026-12-27. Це спекуляція для зламу, а не норма: запису `readopted` ще немає, тож авторитету повернення не дає (AGENTS.md, правило 2). Стислий опис — `artifacts/ONTOLOGY-FORMALIZATION-0.1.md` §5.2.
 
 ### RVB — Reflexive Verification Bound (знята модель + виміряне ô)
 Історична теоремоподібна модель знята; чинний результат — verifier-reported ô на одному Monday-корпусі й скінченній глибині ([10.5281/zenodo.22750755](https://doi.org/10.5281/zenodo.22750755); історичні чернетки `drafts/RVB-0.1-REFLEXIVE-VERIFICATION-BOUND.md` та `drafts/EXP-RVB-1-RESULTS.md` зафіксовані у `git:7ad7d454`).
